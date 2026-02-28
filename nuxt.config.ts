@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/eslint-module', "@nuxt/eslint", 'nuxt-headlessui', '@pinia/nuxt', '@nuxt/test-utils/module'],
+  modules: ['@nuxtjs/eslint-module', "@nuxt/eslint", 'nuxt-headlessui', '@pinia/nuxt', '@nuxt/test-utils/module'],
   pinia: {
     autoImports: ['defineStore'],
   },
@@ -15,6 +15,13 @@ export default defineNuxtConfig({
     imports: {
       dirs: ['./utils/types']
     },
+  css: ['~/assets/css/tailwind.css'],
+  runtimeConfig: {
+    public: {
+      // URL de la API - puede ser sobrescrita por variable de entorno NUXT_PUBLIC_API_URL
+      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:4000',
+    }
+  },
   vite: {
     server: {
       host: true,
